@@ -1,6 +1,6 @@
 {
   // 1) Change "name" to your Worker's exact name in Cloudflare.
-  "name": "YOUR_WORKER_NAME",
+  "name": "fadhliamin-website",
   "main": "worker.js",
   "compatibility_date": "2025-06-01",
   "assets": {
@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "fadhliamin-notes",
       // 2) Paste your D1 Database ID here (D1 > fadhliamin-notes > overview).
-      "database_id": "YOUR_DATABASE_ID"
+      "database_id": "cb05de9e-3522-471c-b275-6fbacb77d059"
     }
   ]
 }
