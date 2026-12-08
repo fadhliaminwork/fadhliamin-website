@@ -25,7 +25,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box
 .msg{min-height:1.3em;margin:10px 0 0;font-size:.88rem;color:var(--red)}.msg.ok{color:var(--ok)}
 .pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap}
 .pill.infor{background:#FDE3E5;color:#B50E1B}.pill.velocity{background:#DDEEFC;color:#0B64A8}
-.pill.axacute{background:#FDE9D3;color:#A85200}.pill.lmwpro{background:#D9F2F7;color:#0A7088}
+.pill.syteline{background:#DCF4E7;color:#0E7A47}.pill.axacute{background:#FDE9D3;color:#A85200}.pill.lmwpro{background:#D9F2F7;color:#0A7088}
 
 /* login / setup */
 .auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#fff;position:relative;overflow:hidden}
@@ -63,11 +63,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box
 .nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;background:none;border:0;cursor:pointer;color:#D6DAE1;text-align:left;font-weight:500}
 .nav:hover{background:var(--slate2)}.nav.on{background:var(--red);color:#fff}
 .nav .n{margin-left:auto;background:rgba(255,255,255,.14);border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:600}
+.nav.sub{padding:8px 20px 8px 50px;font-size:.88rem;font-weight:400}
 .div{height:1px;background:rgba(255,255,255,.1);margin:12px 20px}
 .main{padding:28px 32px 80px;min-width:0}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .head h1{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.01em}.head p{margin:2px 0 0;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:18px}
 .stat{padding:16px;text-align:left;cursor:pointer;font-weight:500;color:#475066;transition:border-color .15s}
 .stat:hover{border-color:var(--red)}
 .stat .i{display:block;margin-bottom:8px}
@@ -83,7 +84,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box
 .row .i{color:var(--muted)}.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .row .d{font-size:.8rem;color:var(--muted);white-space:nowrap}
 .empty{padding:22px 18px;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
-.cap{padding:0 18px 18px}.cap select{width:auto;margin-bottom:10px}.cap textarea{min-height:130px;resize:vertical}
+.cap{padding:0 18px 18px}.cap select{width:auto;max-width:100%;margin:0 8px 10px 0}.chip{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:.78rem;color:#475066}.cap textarea{min-height:130px;resize:vertical}
 .cap .foot2{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}.cap .msg{margin:0}
 .note{padding:18px 20px;margin-bottom:12px}
 .nm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
@@ -150,7 +151,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box
         <section class="card" id="capture">
           <div class="ph"><span id="capHead"></span></div>
           <div class="cap">
-            <select id="topicSelect" aria-label="Topic"></select>
+            <select id="topicSelect" aria-label="Topic"></select><select id="moduleSelect" aria-label="Module" hidden></select>
             <textarea id="noteText" aria-label="Note" placeholder="Write your note here... no character limit."></textarea>
             <div class="foot2"><button class="btn" id="saveBtn" type="button"></button><span class="msg" id="saveMsg" role="status"></span></div>
           </div>
@@ -167,12 +168,31 @@ const line=n=>'<svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentCol
 const V='<svg class="i" viewBox="0 0 20 20">';
 const TOPICS=[
  {n:'Infor OS',c:'infor',s:V+'<path fill="#D10F1F" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg>'},
+ {n:'Infor Syteline',c:'syteline',s:V+'<path fill="#2BB673" d="M10 1l7.5 4.300v9.400L10 19l-7.5-4.300V5.300z"/><path fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" d="M12.5 7.5c-.5-.8-1.5-1.200-2.5-1.200-1.400 0-2.400.7-2.400 1.800 0 2.600 5 1.200 5 3.900 0 1.100-1.100 1.900-2.600 1.900-1.100 0-2-.4-2.600-1.200"/></svg>'},
  {n:'Velocity Suites',c:'velocity',s:V+'<path fill="none" stroke="#1E9BF0" stroke-width="3" d="M3 3l7 7-7 7M10 3l7 7-7 7"/></svg>'},
  {n:'Axacute',c:'axacute',s:V+'<path fill="#F28C28" d="M10 2l9 16H1z"/></svg>'},
  {n:'LMWPro',c:'lmwpro',s:V+'<path fill="#4DB6E8" d="M10 1l8 4.5v9L10 19l-8-4.5v-9z"/><path fill="none" stroke="#fff" stroke-opacity=".6" d="M10 10l8-4.5M10 10v9M10 10L2 5.5"/></svg>'}
 ];
 const TM=Object.fromEntries(TOPICS.map(t=>[t.n,t]));
+const MODULES={
+ 'Infor OS':['Workspace','Infor ION Workflow','API','Document Management','CloudSuite Analytics & Birst','General'],
+ 'Infor Syteline':['Finance','Production & Shop Floor','Inventory & Material Management','Sales & CRM','Projects & Service','Payroll / HR & EDI','Advanced Planning & Scheduling (APS)','Quality Control Solution (QCS)']
+};
 const $=id=>document.getElementById(id);
+const vk=(t,m)=>t+'|'+m;
+function parseView(v){const i=v.indexOf('|');return i<0?{topic:v,module:null}:{topic:v.slice(0,i),module:v.slice(i+1)}}
+function baseFor(v){
+  if(v==='All')return notes;
+  const p=parseView(v);
+  return notes.filter(n=>n.topic===p.topic&&(p.module===null||n.module===p.module));
+}
+function fillModules(sel,topic,selected,placeholder){
+  const list=MODULES[topic];sel.textContent='';
+  if(!list){sel.hidden=true;sel.value='';return}
+  const ph=el('option','',placeholder);ph.value='';sel.appendChild(ph);
+  list.forEach(m=>{const o=el('option','',m);o.value=m;if(m===selected)o.selected=true;sel.appendChild(o)});
+  sel.hidden=false;
+}
 let notes=[],view='overview',query='',capOpen=false;
 
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
@@ -228,16 +248,24 @@ async function loadNotes(){
 function go(v){view=v;render();window.scrollTo(0,0)}
 
 function renderSide(){
-  const s=$('side');s.textContent='';
-  const add=(key,icon,label,count)=>{
-    const b=hb('nav'+(view===key?' on':''),icon);b.appendChild(document.createTextNode(label));
+  const s=$('side');s.textContent='';const cur=parseView(view);
+  const add=(key,icon,label,count,cls)=>{
+    const b=hb('nav'+(cls?' '+cls:'')+(view===key?' on':''),icon);b.appendChild(document.createTextNode(label));
     if(count!==undefined)b.appendChild(el('span','n',String(count)));
     b.addEventListener('click',()=>go(key));s.appendChild(b);
   };
   add('overview',line('home'),'Overview');
   add('All',line('doc'),'All notes',notes.length);
   s.appendChild(el('div','div'));
-  TOPICS.forEach(t=>add(t.n,t.s,t.n,notes.filter(n=>n.topic===t.n).length));
+  TOPICS.forEach(t=>{
+    const mine=notes.filter(n=>n.topic===t.n);
+    add(t.n,t.s,t.n,mine.length);
+    if(MODULES[t.n]&&cur.topic===t.n){
+      MODULES[t.n].forEach(m=>add(vk(t.n,m),'',m,mine.filter(n=>n.module===m).length,'sub'));
+      const un=mine.filter(n=>!n.module).length;
+      if(un)add(vk(t.n,''),'','Unsorted',un,'sub');
+    }
+  });
   s.appendChild(el('div','div'));
   const o=hb('nav',line('out'));o.appendChild(document.createTextNode('Log out'));o.addEventListener('click',logout);s.appendChild(o);
 }
@@ -269,8 +297,9 @@ function renderOverview(){
 
 function renderList(base){
   const q=query.trim().toLowerCase();
-  const shown=q?base.filter(n=>n.content.toLowerCase().includes(q)||n.topic.toLowerCase().includes(q)):base;
-  $('title').textContent=view==='All'?'All notes':view;
+  const shown=q?base.filter(n=>(n.content+' '+n.topic+' '+n.module).toLowerCase().includes(q)):base;
+  const p=view==='All'?null:parseView(view);
+  $('title').textContent=!p?'All notes':p.module===null?p.topic:p.topic+' / '+(p.module||'Unsorted');
   $('sub').textContent=q?shown.length+' of '+base.length+' notes match "'+query.trim()+'"':base.length+(base.length===1?' note':' notes');
   const list=$('list');list.textContent='';
   if(!shown.length)list.appendChild(el('p','empty card',q?'No notes match your search.':'No notes here yet. Click New note to write one.'));
@@ -287,12 +316,12 @@ function render(){
   $('saveBtn').innerHTML=line('save')+'Save note';
   $('newBtn').innerHTML=line('plus')+'New note';
   if(ov)renderOverview();
-  else renderList(view==='All'?notes:notes.filter(n=>n.topic===view));
+  else renderList(baseFor(view));
 }
 
 function noteEl(n){
   const w=el('article','card note');
-  const meta=el('div','nm');meta.append(pill(n.topic),el('span','',dlong(n.created_at)));
+  const meta=el('div','nm');meta.append(pill(n.topic));if(n.module)meta.appendChild(el('span','chip',n.module));meta.appendChild(el('span','',dlong(n.created_at)));
   if(n.updated_at!==n.created_at)meta.appendChild(el('span','','edited '+dshort(n.updated_at)));
   const body=el('p','body',n.content);
   const long=n.content.length>600||n.content.split('\n').length>9;if(long)body.classList.add('clamp');
@@ -314,19 +343,22 @@ function startEdit(n,w){
   w.textContent='';const box=el('div','edit');
   const sel=el('select');sel.setAttribute('aria-label','Topic');
   TOPICS.forEach(t=>{const o=el('option','',t.n);o.value=t.n;if(t.n===n.topic)o.selected=true;sel.appendChild(o)});
+  const msel=el('select');msel.setAttribute('aria-label','Module');msel.style.marginLeft='8px';
+  fillModules(msel,n.topic,n.module,'Unsorted');
+  sel.addEventListener('change',()=>fillModules(msel,sel.value,'','Unsorted'));
   const ta=el('textarea');ta.value=n.content;ta.setAttribute('aria-label','Edit note');
   const r=el('div','r');
   const save=el('button','btn','Save changes'),cancel=el('button','btn ghost','Cancel');save.type=cancel.type='button';
   const msg=el('p','msg');msg.setAttribute('role','alert');
   cancel.addEventListener('click',render);
   save.addEventListener('click',async()=>{
-    save.disabled=true;
+    save.disabled=true;const mod=msel.hidden?'':msel.value;
     try{
-      const res=await api('/api/notes/'+n.id,{method:'PUT',body:JSON.stringify({topic:sel.value,content:ta.value})});
-      n.topic=sel.value;n.content=ta.value;n.updated_at=res.updated_at;render();
+      const res=await api('/api/notes/'+n.id,{method:'PUT',body:JSON.stringify({topic:sel.value,module:mod,content:ta.value})});
+      n.topic=sel.value;n.module=mod;n.content=ta.value;n.updated_at=res.updated_at;render();
     }catch(err){msg.textContent=err.message;save.disabled=false}
   });
-  r.append(save,cancel);box.append(sel,ta,r,msg);w.appendChild(box);ta.focus();
+  r.append(save,cancel);box.append(sel,msel,ta,r,msg);w.appendChild(box);ta.focus();
 }
 
 $('search').addEventListener('input',e=>{
@@ -334,9 +366,13 @@ $('search').addEventListener('input',e=>{
   if(query.trim()&&view==='overview')view='All';
   render();
 });
+$('topicSelect').addEventListener('change',()=>fillModules($('moduleSelect'),$('topicSelect').value,'','Select module'));
 $('newBtn').addEventListener('click',()=>{
   capOpen=view==='overview'?true:!capOpen;
-  if(view!=='overview'&&view!=='All')$('topicSelect').value=view;
+  if(view!=='overview'&&view!=='All'){
+    const p=parseView(view);$('topicSelect').value=p.topic;
+    fillModules($('moduleSelect'),p.topic,p.module||'','Select module');
+  }
   render();
   if(view==='overview'||capOpen)$('noteText').focus();
 });
@@ -344,14 +380,16 @@ $('noteText').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key===
 
 $('saveBtn').addEventListener('click',async()=>{
   const m=$('saveMsg'),b=$('saveBtn'),text=$('noteText').value,topic=$('topicSelect').value;
+  const mod=$('moduleSelect').hidden?'':$('moduleSelect').value;
   m.className='msg';m.textContent='';
   if(!topic){m.textContent='Choose a topic first.';return}
+  if(MODULES[topic]&&!mod){m.textContent='Choose a module first.';return}
   if(!text.trim()){m.textContent='Write something before saving.';return}
   b.disabled=true;
   try{
-    const d=await api('/api/notes',{method:'POST',body:JSON.stringify({topic,content:text})});
+    const d=await api('/api/notes',{method:'POST',body:JSON.stringify({topic,module:mod,content:text})});
     notes.unshift(d.note);$('noteText').value='';render();
-    m.className='msg ok';m.textContent='Saved to '+topic+'.';
+    m.className='msg ok';m.textContent='Saved to '+topic+(mod?' / '+mod:'')+'.';
   }catch(err){if(err.status===401){show('login');return}m.textContent=err.message}
   finally{b.disabled=false}
 });
