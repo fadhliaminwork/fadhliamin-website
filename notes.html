@@ -4,497 +4,356 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Notes | Fadhli Amin</title>
+<title>Knowledge Hub | Fadhli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #FFF7EE;
-    --paper: #FFFDF9;
-    --navy: #14243A;
-    --navy-soft: #4A5A70;
-    --orange: #F28C28;
-    --orange-text: #C8650B;
-    --line: #E6D9C7;
-    --danger: #A32A1B;
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--cream); }
-  body {
-    margin: 0;
-    font-family: var(--font);
-    color: var(--navy);
-    background: var(--cream);
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-  [hidden] { display: none !important; }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+:root{--red:#D10F1F;--red2:#AD0B19;--ink:#161A22;--slate:#2B3038;--slate2:#3A404B;--bg:#F4F5F8;--line:#E3E6EC;--muted:#667085;--ok:#13804A}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.i{width:18px;height:18px;flex:none}
+.btn{cursor:pointer;border:0;border-radius:7px;padding:10px 18px;font-weight:600;background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:8px;transition:background .15s}
+.btn:hover{background:var(--red2)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px}
+input[type=text],input[type=password],select,textarea{width:100%;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:7px}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px rgba(209,15,31,.14)}
+.msg{min-height:1.3em;margin:10px 0 0;font-size:.88rem;color:var(--red)}.msg.ok{color:var(--ok)}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.infor{background:#FDE3E5;color:#B50E1B}.pill.velocity{background:#DDEEFC;color:#0B64A8}
+.pill.axacute{background:#FDE9D3;color:#A85200}.pill.lmwpro{background:#D9F2F7;color:#0A7088}
 
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+/* login / setup */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#fff;position:relative;overflow:hidden}
+.auth::after{content:"";position:absolute;right:0;bottom:0;width:140px;height:90px;background:var(--red);clip-path:polygon(45% 0,100% 0,100% 100%,0 100%)}
+.hero{padding:40px 6vw 90px;position:relative}
+.logo{font-weight:800;color:var(--red);font-size:1.5rem;letter-spacing:-.01em}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:64px 0 18px}
+.hero p{margin:0;max-width:30ch;font-size:1.15rem;color:#475066}
+.art{position:absolute;left:6vw;bottom:70px;width:min(460px,80%);height:290px}
+.art div{position:absolute}
+.s1{left:20%;top:0;width:62%;height:56%;background:var(--red);clip-path:polygon(35% 0,100% 0,58% 100%,0 100%)}
+.s2{left:44%;top:46%;width:42%;height:52%;background:#1E9BF0;clip-path:polygon(50% 0,100% 0,52% 100%,0 100%)}
+.s3{left:68%;top:80%;width:24%;height:20%;background:#F28C28;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.foot{position:absolute;left:6vw;bottom:24px;font-size:.85rem;color:#475066}.foot b{color:var(--ink)}
+.formside{display:grid;place-items:center;padding:30px}
+.login{width:100%;max-width:410px;padding:34px 30px;box-shadow:0 8px 30px rgba(22,26,34,.06)}
+.login h2{margin:0 0 6px;font-size:1.6rem;font-weight:800}.login .sub{margin:0 0 22px;color:var(--muted);font-size:.92rem}
+.field{position:relative;margin-bottom:14px}
+.field .i{position:absolute;left:12px;top:50%;margin-top:-9px;color:var(--muted)}
+.field input{padding-left:40px;padding-top:12px;padding-bottom:12px}
+.eye{position:absolute;right:6px;top:50%;margin-top:-17px;width:34px;height:34px;background:none;border:0;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.login .btn{width:100%;justify-content:center;padding:12px;margin-top:6px}
+.secure{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 
-  /* Login and setup */
-  .auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-  .auth-box { width: 100%; max-width: 380px; }
-  .auth-box h1 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .auth-box p { margin: 0 0 24px; color: var(--navy-soft); }
-  label { display: block; font-weight: 600; font-size: 0.9rem; margin: 14px 0 6px; }
-  input[type=text], input[type=password], select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    background: var(--paper);
-    border: 1.5px solid var(--line);
-    border-radius: 6px;
-  }
-  input:focus, select:focus, textarea:focus { border-color: var(--navy); outline: none; box-shadow: 0 0 0 3px rgba(242,140,40,.35); }
-  .btn {
-    cursor: pointer;
-    border: 0;
-    border-radius: 6px;
-    padding: 11px 20px;
-    font-weight: 600;
-    background: var(--navy);
-    color: var(--cream);
-    transition: background .15s;
-  }
-  .btn:hover { background: #0C1828; }
-  .btn:disabled { opacity: .55; cursor: wait; }
-  .btn.accent { background: var(--orange); color: var(--navy); }
-  .btn.accent:hover { background: #E07F1C; }
-  .btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--line); }
-  .btn.ghost:hover { border-color: var(--navy); }
-  .auth-box .btn { width: 100%; margin-top: 22px; }
-  .msg { min-height: 1.4em; margin: 12px 0 0; font-size: 0.92rem; color: var(--danger); }
-  .msg.ok { color: #1F6B3A; }
+/* app */
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 24px;position:sticky;top:0;z-index:5}
+.sep{width:1px;height:26px;background:var(--line)}
+.hub{font-weight:600;height:64px;display:flex;align-items:center;border-bottom:3px solid var(--red)}
+.search{flex:1;max-width:520px;margin-left:20px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;color:var(--muted)}
+.search:focus-within{border-color:var(--red)}
+.search input{border:0;background:transparent;padding:10px 0;box-shadow:none!important;outline:none}
+.avatar{margin-left:auto;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+.side{background:var(--slate);padding:14px 0}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;background:none;border:0;cursor:pointer;color:#D6DAE1;text-align:left;font-weight:500}
+.nav:hover{background:var(--slate2)}.nav.on{background:var(--red);color:#fff}
+.nav .n{margin-left:auto;background:rgba(255,255,255,.14);border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:600}
+.div{height:1px;background:rgba(255,255,255,.1);margin:12px 20px}
+.main{padding:28px 32px 80px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.head h1{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.01em}.head p{margin:2px 0 0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.stat{padding:16px;text-align:left;cursor:pointer;font-weight:500;color:#475066;transition:border-color .15s}
+.stat:hover{border-color:var(--red)}
+.stat .i{display:block;margin-bottom:8px}
+.stat .num{display:block;font-size:2rem;font-weight:800;line-height:1.2;color:var(--ink)}
+.stat .up{font-size:.78rem;font-weight:600;color:var(--ok);margin-left:6px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;font-weight:700}
+.ph .i{color:var(--red);margin-right:8px;vertical-align:-3px}
+.link{cursor:pointer;background:none;border:0;padding:0;font-size:.85rem;font-weight:600;color:#0B64A8}.link:hover{text-decoration:underline}
+.link.del{color:var(--red)}.link.mut{color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.row:hover{background:#FAFBFC}
+.row .i{color:var(--muted)}.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.row .d{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.empty{padding:22px 18px;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+.cap{padding:0 18px 18px}.cap select{width:auto;margin-bottom:10px}.cap textarea{min-height:130px;resize:vertical}
+.cap .foot2{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}.cap .msg{margin:0}
+.note{padding:18px 20px;margin-bottom:12px}
+.nm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.body{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:85ch}
+.body.clamp{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+.acts{display:flex;gap:18px;margin-top:12px}
+.edit select{width:auto;margin:10px 0}.edit textarea{min-height:200px}.edit .r{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 
-  /* App header */
-  .top {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 22px 0 18px;
-    border-bottom: 2px solid var(--navy);
-  }
-  .top h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.01em; }
-  .who { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--navy-soft); }
-  .who .btn { padding: 7px 14px; font-size: 0.88rem; }
-
-  /* Topic tabs */
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; }
-  .tab {
-    cursor: pointer;
-    background: none;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    padding: 8px 12px;
-    font-weight: 600;
-    color: var(--navy-soft);
-  }
-  .tab:hover { color: var(--navy); }
-  .tab[aria-selected=true] { color: var(--navy); border-bottom-color: var(--orange); }
-  .tab .count { font-family: var(--mono); font-size: 0.78rem; margin-left: 6px; color: var(--orange-text); }
-
-  /* Composer */
-  .composer { margin-top: 20px; padding: 20px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px; }
-  .composer-row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
-  .composer-row > div { flex: 1 1 200px; }
-  .composer label:first-child { margin-top: 0; }
-  textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
-  .composer-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
-  .composer-foot .msg { margin: 0; }
-
-  /* Notes list */
-  .list-head { margin: 34px 0 6px; font-size: 1.05rem; }
-  .note { padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .note-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 0.85rem; color: var(--navy-soft); }
-  .badge { font-weight: 700; color: var(--orange-text); }
-  .stamp { font-family: var(--mono); font-size: 0.78rem; }
-  .note-body { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; }
-  .note-body.clamped { max-height: 11em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-  .note-actions { margin-top: 10px; display: flex; gap: 16px; }
-  .link {
-    cursor: pointer; background: none; border: 0; padding: 0;
-    font-weight: 600; font-size: 0.9rem; color: var(--navy); text-decoration: underline; text-underline-offset: 3px;
-  }
-  .link:hover { color: var(--orange-text); }
-  .link.danger:hover { color: var(--danger); }
-  .edit-box textarea { min-height: 200px; }
-  .edit-box .row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  .edit-box select { width: auto; margin-bottom: 10px; }
-  .empty { padding: 28px 0; color: var(--navy-soft); }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media(max-width:900px){
+.auth{grid-template-columns:1fr}.hero{padding-bottom:30px}.hero h1{margin-top:36px}.art,.foot{display:none}
+.shell{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;padding:0}.nav{width:auto;white-space:nowrap;flex:none}.div{display:none}
+.hub,.sep{display:none}.topbar{padding:0 16px}.main{padding:22px 16px 70px}
+.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- First-time setup (open /notes#setup) -->
-<main class="auth" id="setupView" hidden>
-  <form class="auth-box" id="setupForm" autocomplete="off">
-    <h1>Create your account</h1>
-    <p>This works once. After the account exists, setup locks itself.</p>
-    <label for="setupKey">Setup key</label>
-    <input type="password" id="setupKey" required>
-    <label for="setupUser">Username</label>
-    <input type="text" id="setupUser" autocapitalize="none" required>
-    <label for="setupPass">Password (at least 10 characters)</label>
-    <input type="password" id="setupPass" minlength="10" required>
-    <button class="btn" type="submit">Create account</button>
-    <p class="msg" id="setupMsg" role="alert"></p>
-  </form>
-</main>
-
-<!-- Login -->
-<main class="auth" id="loginView" hidden>
-  <form class="auth-box" id="loginForm">
-    <h1>Log in</h1>
-    <p>Your private notes on Infor OS, Velocity Suites, Axacute and LMWPro.</p>
-    <label for="loginUser">Username</label>
-    <input type="text" id="loginUser" autocomplete="username" autocapitalize="none" required>
-    <label for="loginPass">Password</label>
-    <input type="password" id="loginPass" autocomplete="current-password" required>
-    <button class="btn" type="submit">Log in</button>
-    <p class="msg" id="loginMsg" role="alert"></p>
-  </form>
-</main>
-
-<!-- Notes dashboard -->
-<div class="wrap" id="appView" hidden>
-  <header class="top">
-    <h1>My notes</h1>
-    <div class="who">
-      <span id="whoName"></span>
-      <button class="btn ghost" id="logoutBtn" type="button">Log out</button>
-    </div>
-  </header>
-
-  <div class="tabs" id="tabs" role="tablist" aria-label="Topics"></div>
-
-  <section class="composer" aria-label="Add a note">
-    <div class="composer-row">
-      <div>
-        <label for="topicSelect">Topic</label>
-        <select id="topicSelect"></select>
-      </div>
-    </div>
-    <label for="noteText">New note</label>
-    <textarea id="noteText" placeholder="Write anything. There is no character limit."></textarea>
-    <div class="composer-foot">
-      <button class="btn accent" id="saveBtn" type="button">Save note</button>
-      <p class="msg" id="saveMsg" role="status"></p>
-    </div>
+<div class="auth" id="authView" hidden>
+  <section class="hero">
+    <div class="logo">FADHLI</div>
+    <h1>Your knowledge.<br>One place.</h1>
+    <p>A private workspace for your Infor and manufacturing solutions knowledge.</p>
+    <div class="art" aria-hidden="true"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
+    <div class="foot"><b>FADHLI</b> &nbsp;|&nbsp; Knowledge Hub</div>
   </section>
+  <section class="formside">
+    <form class="card login" id="loginForm">
+      <h2>Welcome back</h2><p class="sub">Sign in to your private knowledge hub.</p>
+      <div class="field"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3.5"/><path d="M3 17c1-3.5 4-5 7-5s6 1.5 7 5"/></svg>
+        <input type="text" id="loginUser" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" required></div>
+      <div class="field"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 016 0v3"/></svg>
+        <input type="password" id="loginPass" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 10S5 4.5 10 4.5 18.5 10 18.5 10 15 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.5"/></svg></button></div>
+      <button class="btn" type="submit">Log in</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+      <div class="secure"><svg class="i" style="width:14px;height:14px" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 016 0v3"/></svg>Your information is kept private and secure.</div>
+    </form>
+    <form class="card login" id="setupForm" autocomplete="off" hidden>
+      <h2>Create your account</h2><p class="sub">This works once. After the account exists, setup locks itself.</p>
+      <div class="field"><input type="password" id="setupKey" placeholder="Setup key" aria-label="Setup key" style="padding-left:12px" required></div>
+      <div class="field"><input type="text" id="setupUser" placeholder="Username" aria-label="Username" style="padding-left:12px" autocapitalize="none" required></div>
+      <div class="field"><input type="password" id="setupPass" placeholder="Password (min 10 characters)" aria-label="Password" minlength="10" style="padding-left:12px" required></div>
+      <button class="btn" type="submit">Create account</button>
+      <p class="msg" id="setupMsg" role="alert"></p>
+    </form>
+  </section>
+</div>
 
-  <h2 class="list-head" id="listHead">All notes</h2>
-  <div id="list"></div>
+<div id="appView" hidden>
+  <header class="topbar">
+    <div class="logo">FADHLI</div><span class="sep"></span><span class="hub">Knowledge Hub</span>
+    <label class="search"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+      <input type="text" id="search" placeholder="Search notes..." aria-label="Search notes" autocomplete="off"></label>
+    <div class="avatar" id="avatar" title="Signed in">FA</div>
+  </header>
+  <div class="shell">
+    <nav class="side" id="side" aria-label="Topics"></nav>
+    <main class="main">
+      <div class="head"><div><h1 id="title"></h1><p id="sub"></p></div>
+        <button class="btn" id="newBtn" type="button"></button></div>
+      <div class="stats" id="stats"></div>
+      <div class="cols" id="cols">
+        <section class="card" id="recent"></section>
+        <section class="card" id="capture">
+          <div class="ph"><span id="capHead"></span></div>
+          <div class="cap">
+            <select id="topicSelect" aria-label="Topic"></select>
+            <textarea id="noteText" aria-label="Note" placeholder="Write your note here... no character limit."></textarea>
+            <div class="foot2"><button class="btn" id="saveBtn" type="button"></button><span class="msg" id="saveMsg" role="status"></span></div>
+          </div>
+        </section>
+      </div>
+      <div id="list"></div>
+    </main>
+  </div>
 </div>
 
 <script>
-const TOPICS = ['Infor OS', 'Velocity Suites', 'Axacute', 'LMWPro'];
-const $ = (id) => document.getElementById(id);
-let notes = [];
-let current = 'All';
+const IC={home:'<path d="M3 10l7-7 7 7M5 9v8h10V9"/>',doc:'<path d="M5 2h7l4 4v12H5zM12 2v4h4"/>',out:'<path d="M8 3H4v14h4M12 6l4 4-4 4M16 10H8"/>',plus:'<path d="M10 4v12M4 10h12"/>',save:'<path d="M4 3h9l3 3v11H4zM7 3v4h5V3M7 17v-5h6v5"/>'};
+const line=n=>'<svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+IC[n]+'</svg>';
+const V='<svg class="i" viewBox="0 0 20 20">';
+const TOPICS=[
+ {n:'Infor OS',c:'infor',s:V+'<path fill="#D10F1F" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg>'},
+ {n:'Velocity Suites',c:'velocity',s:V+'<path fill="none" stroke="#1E9BF0" stroke-width="3" d="M3 3l7 7-7 7M10 3l7 7-7 7"/></svg>'},
+ {n:'Axacute',c:'axacute',s:V+'<path fill="#F28C28" d="M10 2l9 16H1z"/></svg>'},
+ {n:'LMWPro',c:'lmwpro',s:V+'<path fill="#4DB6E8" d="M10 1l8 4.5v9L10 19l-8-4.5v-9z"/><path fill="none" stroke="#fff" stroke-opacity=".6" d="M10 10l8-4.5M10 10v9M10 10L2 5.5"/></svg>'}
+];
+const TM=Object.fromEntries(TOPICS.map(t=>[t.n,t]));
+const $=id=>document.getElementById(id);
+let notes=[],view='overview',query='',capOpen=false;
 
-async function api(path, options = {}) {
-  const res = await fetch(path, {
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
-  let data = null;
-  try { data = await res.json(); } catch (e) {}
-  if (!res.ok) {
-    const err = new Error((data && data.error) || 'Something went wrong. Try again.');
-    err.status = res.status;
-    throw err;
-  }
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function hb(cls,html){const b=el('button',cls);b.type='button';b.innerHTML=html;return b}
+const dshort=ts=>new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const dlong=ts=>new Date(ts).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'});
+function pill(topic){return el('span','pill '+TM[topic].c,topic)}
+
+async function api(path,options={}){
+  const res=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...options});
+  let data=null;try{data=await res.json()}catch(e){}
+  if(!res.ok){const err=new Error((data&&data.error)||'Something went wrong. Try again.');err.status=res.status;throw err}
   return data;
 }
-
-function show(view) {
-  ['setupView', 'loginView', 'appView'].forEach((id) => { $(id).hidden = id !== view; });
+function show(v){
+  $('authView').hidden=v==='app';$('appView').hidden=v!=='app';
+  if(v!=='app'){$('loginForm').hidden=v==='setup';$('setupForm').hidden=v!=='setup'}
+}
+async function init(){
+  if(location.hash==='#setup'){show('setup');return}
+  try{const me=await api('/api/me');await openApp(me.username)}catch(e){show('login')}
+}
+async function openApp(name){
+  $('avatar').textContent=name.slice(0,2).toUpperCase();
+  const sel=$('topicSelect');sel.textContent='';
+  const ph=el('option','','Select topic');ph.value='';sel.appendChild(ph);
+  TOPICS.forEach(t=>{const o=el('option','',t.n);o.value=t.n;sel.appendChild(o)});
+  view='overview';query='';$('search').value='';show('app');await loadNotes();
 }
 
-function fmt(ts) {
-  return new Date(ts).toLocaleString('en-MY', { dateStyle: 'medium', timeStyle: 'short' });
-}
-
-/* ---------- Start ---------- */
-async function init() {
-  if (location.hash === '#setup') { show('setupView'); return; }
-  try {
-    const me = await api('/api/me');
-    await openApp(me.username);
-  } catch (e) {
-    show('loginView');
-  }
-}
-
-async function openApp(username) {
-  $('whoName').textContent = username;
-  buildTopicSelect();
-  show('appView');
-  await loadNotes();
-}
-
-/* ---------- Setup ---------- */
-$('setupForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msg = $('setupMsg');
-  msg.className = 'msg';
-  msg.textContent = '';
-  try {
-    await api('/api/setup', {
-      method: 'POST',
-      body: JSON.stringify({
-        key: $('setupKey').value,
-        username: $('setupUser').value,
-        password: $('setupPass').value,
-      }),
-    });
-    msg.className = 'msg ok';
-    msg.textContent = 'Account created. Taking you to the login page.';
-    setTimeout(() => { location.hash = ''; location.reload(); }, 1200);
-  } catch (err) {
-    msg.textContent = err.message;
-  }
+$('eye').addEventListener('click',()=>{const p=$('loginPass');p.type=p.type==='password'?'text':'password'});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('loginMsg'),b=e.target.querySelector('.btn');m.textContent='';b.disabled=true;
+  try{
+    await api('/api/login',{method:'POST',body:JSON.stringify({username:$('loginUser').value,password:$('loginPass').value})});
+    $('loginPass').value='';await openApp($('loginUser').value.trim().toLowerCase());
+  }catch(err){m.textContent=err.message}finally{b.disabled=false}
 });
-
-/* ---------- Login / logout ---------- */
-$('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msg = $('loginMsg');
-  const btn = e.target.querySelector('button');
-  msg.textContent = '';
-  btn.disabled = true;
-  try {
-    await api('/api/login', {
-      method: 'POST',
-      body: JSON.stringify({ username: $('loginUser').value, password: $('loginPass').value }),
-    });
-    $('loginPass').value = '';
-    await openApp($('loginUser').value.trim().toLowerCase());
-  } catch (err) {
-    msg.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-  }
+$('setupForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('setupMsg');m.className='msg';m.textContent='';
+  try{
+    await api('/api/setup',{method:'POST',body:JSON.stringify({key:$('setupKey').value,username:$('setupUser').value,password:$('setupPass').value})});
+    m.className='msg ok';m.textContent='Account created. Opening the login page.';
+    setTimeout(()=>{location.hash='';location.reload()},1200);
+  }catch(err){m.textContent=err.message}
 });
+async function logout(){try{await api('/api/logout',{method:'POST'})}catch(e){}notes=[];show('login')}
 
-$('logoutBtn').addEventListener('click', async () => {
-  try { await api('/api/logout', { method: 'POST' }); } catch (e) {}
-  notes = [];
-  show('loginView');
+async function loadNotes(){
+  try{notes=(await api('/api/notes')).notes;render()}
+  catch(err){if(err.status===401){show('login');return}$('list').textContent=err.message}
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+
+function renderSide(){
+  const s=$('side');s.textContent='';
+  const add=(key,icon,label,count)=>{
+    const b=hb('nav'+(view===key?' on':''),icon);b.appendChild(document.createTextNode(label));
+    if(count!==undefined)b.appendChild(el('span','n',String(count)));
+    b.addEventListener('click',()=>go(key));s.appendChild(b);
+  };
+  add('overview',line('home'),'Overview');
+  add('All',line('doc'),'All notes',notes.length);
+  s.appendChild(el('div','div'));
+  TOPICS.forEach(t=>add(t.n,t.s,t.n,notes.filter(n=>n.topic===t.n).length));
+  s.appendChild(el('div','div'));
+  const o=hb('nav',line('out'));o.appendChild(document.createTextNode('Log out'));o.addEventListener('click',logout);s.appendChild(o);
+}
+
+function renderOverview(){
+  const h=new Date().getHours();
+  $('title').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Fadhli';
+  $('sub').textContent='Your product knowledge, organised.';
+  const week=notes.filter(n=>n.created_at>Date.now()-6048e5).length;
+  const st=$('stats');st.textContent='';
+  const tot=hb('card stat',line('doc')+'Total notes');
+  const num=el('span','num',String(notes.length));
+  if(week)num.appendChild(el('span','up','+'+week+' this week'));
+  tot.appendChild(num);tot.addEventListener('click',()=>go('All'));st.appendChild(tot);
+  TOPICS.forEach(t=>{
+    const b=hb('card stat',t.s+t.n);b.appendChild(el('span','num',String(notes.filter(n=>n.topic===t.n).length)));
+    b.addEventListener('click',()=>go(t.n));st.appendChild(b);
+  });
+  const r=$('recent');r.textContent='';
+  const ph=el('div','ph');ph.appendChild(el('span','','Recent notes'));
+  const va=el('button','link','View all');va.type='button';va.addEventListener('click',()=>go('All'));ph.appendChild(va);r.appendChild(ph);
+  if(!notes.length)r.appendChild(el('p','empty','No notes yet. Use Quick capture to add your first one.'));
+  notes.slice(0,5).forEach(n=>{
+    const row=hb('row',line('doc'));
+    row.append(el('span','t',n.content.trim().split('\n')[0]),pill(n.topic),el('span','d',dshort(n.created_at)));
+    row.addEventListener('click',()=>go(n.topic));r.appendChild(row);
+  });
+}
+
+function renderList(base){
+  const q=query.trim().toLowerCase();
+  const shown=q?base.filter(n=>n.content.toLowerCase().includes(q)||n.topic.toLowerCase().includes(q)):base;
+  $('title').textContent=view==='All'?'All notes':view;
+  $('sub').textContent=q?shown.length+' of '+base.length+' notes match "'+query.trim()+'"':base.length+(base.length===1?' note':' notes');
+  const list=$('list');list.textContent='';
+  if(!shown.length)list.appendChild(el('p','empty card',q?'No notes match your search.':'No notes here yet. Click New note to write one.'));
+  shown.forEach(n=>list.appendChild(noteEl(n)));
+}
+
+function render(){
+  renderSide();
+  const ov=view==='overview';
+  $('stats').hidden=!ov;$('list').hidden=ov;
+  $('recent').hidden=!ov;$('cols').hidden=!(ov||capOpen);
+  $('cols').style.gridTemplateColumns=ov?'':'1fr';
+  $('capHead').innerHTML=line('plus').replace('class="i"','class="i" style="color:var(--red)"')+'Quick capture';
+  $('saveBtn').innerHTML=line('save')+'Save note';
+  $('newBtn').innerHTML=line('plus')+'New note';
+  if(ov)renderOverview();
+  else renderList(view==='All'?notes:notes.filter(n=>n.topic===view));
+}
+
+function noteEl(n){
+  const w=el('article','card note');
+  const meta=el('div','nm');meta.append(pill(n.topic),el('span','',dlong(n.created_at)));
+  if(n.updated_at!==n.created_at)meta.appendChild(el('span','','edited '+dshort(n.updated_at)));
+  const body=el('p','body',n.content);
+  const long=n.content.length>600||n.content.split('\n').length>9;if(long)body.classList.add('clamp');
+  const acts=el('div','acts');
+  const lk=(t,c)=>{const b=el('button','link '+(c||''),t);b.type='button';return b};
+  if(long){const m=lk('Read full note');m.addEventListener('click',()=>{m.textContent=body.classList.toggle('clamp')?'Read full note':'Show less'});acts.appendChild(m)}
+  const copy=lk('Copy','mut');
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(n.content);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy',1500)}catch(e){copy.textContent='Copy failed'}});
+  const edit=lk('Edit','mut');edit.addEventListener('click',()=>startEdit(n,w));
+  const del=lk('Delete','del');
+  del.addEventListener('click',async()=>{
+    if(!confirm('Delete this note? This cannot be undone.'))return;
+    try{await api('/api/notes/'+n.id,{method:'DELETE'});notes=notes.filter(x=>x.id!==n.id);render()}catch(err){alert(err.message)}
+  });
+  acts.append(copy,edit,del);w.append(meta,body,acts);return w;
+}
+
+function startEdit(n,w){
+  w.textContent='';const box=el('div','edit');
+  const sel=el('select');sel.setAttribute('aria-label','Topic');
+  TOPICS.forEach(t=>{const o=el('option','',t.n);o.value=t.n;if(t.n===n.topic)o.selected=true;sel.appendChild(o)});
+  const ta=el('textarea');ta.value=n.content;ta.setAttribute('aria-label','Edit note');
+  const r=el('div','r');
+  const save=el('button','btn','Save changes'),cancel=el('button','btn ghost','Cancel');save.type=cancel.type='button';
+  const msg=el('p','msg');msg.setAttribute('role','alert');
+  cancel.addEventListener('click',render);
+  save.addEventListener('click',async()=>{
+    save.disabled=true;
+    try{
+      const res=await api('/api/notes/'+n.id,{method:'PUT',body:JSON.stringify({topic:sel.value,content:ta.value})});
+      n.topic=sel.value;n.content=ta.value;n.updated_at=res.updated_at;render();
+    }catch(err){msg.textContent=err.message;save.disabled=false}
+  });
+  r.append(save,cancel);box.append(sel,ta,r,msg);w.appendChild(box);ta.focus();
+}
+
+$('search').addEventListener('input',e=>{
+  query=e.target.value;
+  if(query.trim()&&view==='overview')view='All';
+  render();
 });
+$('newBtn').addEventListener('click',()=>{
+  capOpen=view==='overview'?true:!capOpen;
+  if(view!=='overview'&&view!=='All')$('topicSelect').value=view;
+  render();
+  if(view==='overview'||capOpen)$('noteText').focus();
+});
+$('noteText').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('saveBtn').click()}});
 
-/* ---------- Notes ---------- */
-function buildTopicSelect() {
-  const sel = $('topicSelect');
-  sel.textContent = '';
-  TOPICS.forEach((t) => {
-    const o = document.createElement('option');
-    o.value = t;
-    o.textContent = t;
-    sel.appendChild(o);
-  });
-}
-
-async function loadNotes() {
-  try {
-    const data = await api('/api/notes');
-    notes = data.notes;
-    render();
-  } catch (err) {
-    if (err.status === 401) { show('loginView'); return; }
-    $('list').textContent = err.message;
-  }
-}
-
-function renderTabs() {
-  const tabs = $('tabs');
-  tabs.textContent = '';
-  ['All', ...TOPICS].forEach((name) => {
-    const count = name === 'All' ? notes.length : notes.filter((n) => n.topic === name).length;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'tab';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', String(name === current));
-    b.appendChild(document.createTextNode(name));
-    const c = document.createElement('span');
-    c.className = 'count';
-    c.textContent = count;
-    b.appendChild(c);
-    b.addEventListener('click', () => {
-      current = name;
-      if (name !== 'All') $('topicSelect').value = name;
-      render();
-    });
-    tabs.appendChild(b);
-  });
-}
-
-function render() {
-  renderTabs();
-  const shown = current === 'All' ? notes : notes.filter((n) => n.topic === current);
-  $('listHead').textContent = current === 'All' ? 'All notes' : current + ' notes';
-
-  const list = $('list');
-  list.textContent = '';
-  if (!shown.length) {
-    const p = document.createElement('p');
-    p.className = 'empty';
-    p.textContent = current === 'All'
-      ? 'No notes yet. Pick a topic above and write your first one.'
-      : 'No ' + current + ' notes yet. Write one above.';
-    list.appendChild(p);
-    return;
-  }
-  shown.forEach((n) => list.appendChild(noteEl(n)));
-}
-
-function noteEl(n) {
-  const wrap = document.createElement('article');
-  wrap.className = 'note';
-
-  const meta = document.createElement('div');
-  meta.className = 'note-meta';
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = n.topic;
-  const stamp = document.createElement('span');
-  stamp.className = 'stamp';
-  stamp.textContent = fmt(n.created_at) + (n.updated_at !== n.created_at ? ' (edited ' + fmt(n.updated_at) + ')' : '');
-  meta.append(badge, stamp);
-
-  const body = document.createElement('p');
-  body.className = 'note-body';
-  body.textContent = n.content;
-  const long = n.content.length > 700 || n.content.split('\n').length > 10;
-  if (long) body.classList.add('clamped');
-
-  const actions = document.createElement('div');
-  actions.className = 'note-actions';
-
-  if (long) {
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'link';
-    more.textContent = 'Read full note';
-    more.addEventListener('click', () => {
-      const clamped = body.classList.toggle('clamped');
-      more.textContent = clamped ? 'Read full note' : 'Show less';
-    });
-    actions.appendChild(more);
-  }
-
-  const edit = document.createElement('button');
-  edit.type = 'button';
-  edit.className = 'link';
-  edit.textContent = 'Edit';
-  edit.addEventListener('click', () => startEdit(n, wrap));
-
-  const del = document.createElement('button');
-  del.type = 'button';
-  del.className = 'link danger';
-  del.textContent = 'Delete';
-  del.addEventListener('click', async () => {
-    if (!confirm('Delete this note? This cannot be undone.')) return;
-    try {
-      await api('/api/notes/' + n.id, { method: 'DELETE' });
-      notes = notes.filter((x) => x.id !== n.id);
-      render();
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-
-  actions.append(edit, del);
-  wrap.append(meta, body, actions);
-  return wrap;
-}
-
-function startEdit(n, wrap) {
-  wrap.textContent = '';
-  const box = document.createElement('div');
-  box.className = 'edit-box';
-
-  const sel = document.createElement('select');
-  sel.setAttribute('aria-label', 'Topic');
-  TOPICS.forEach((t) => {
-    const o = document.createElement('option');
-    o.value = t;
-    o.textContent = t;
-    if (t === n.topic) o.selected = true;
-    sel.appendChild(o);
-  });
-
-  const ta = document.createElement('textarea');
-  ta.value = n.content;
-  ta.setAttribute('aria-label', 'Edit note');
-
-  const row = document.createElement('div');
-  row.className = 'row';
-  const save = document.createElement('button');
-  save.type = 'button';
-  save.className = 'btn accent';
-  save.textContent = 'Save changes';
-  const cancel = document.createElement('button');
-  cancel.type = 'button';
-  cancel.className = 'btn ghost';
-  cancel.textContent = 'Cancel';
-  const msg = document.createElement('p');
-  msg.className = 'msg';
-  msg.setAttribute('role', 'alert');
-
-  cancel.addEventListener('click', render);
-  save.addEventListener('click', async () => {
-    save.disabled = true;
-    try {
-      const res = await api('/api/notes/' + n.id, {
-        method: 'PUT',
-        body: JSON.stringify({ topic: sel.value, content: ta.value }),
-      });
-      n.topic = sel.value;
-      n.content = ta.value;
-      n.updated_at = res.updated_at;
-      render();
-    } catch (err) {
-      msg.textContent = err.message;
-      save.disabled = false;
-    }
-  });
-
-  row.append(save, cancel);
-  box.append(sel, ta, row, msg);
-  wrap.appendChild(box);
-  ta.focus();
-}
-
-$('saveBtn').addEventListener('click', async () => {
-  const msg = $('saveMsg');
-  const btn = $('saveBtn');
-  const text = $('noteText').value;
-  msg.className = 'msg';
-  msg.textContent = '';
-  if (!text.trim()) { msg.textContent = 'Write something before saving.'; return; }
-  btn.disabled = true;
-  try {
-    const data = await api('/api/notes', {
-      method: 'POST',
-      body: JSON.stringify({ topic: $('topicSelect').value, content: text }),
-    });
-    notes.unshift(data.note);
-    $('noteText').value = '';
-    current = data.note.topic;
-    render();
-    msg.className = 'msg ok';
-    msg.textContent = 'Saved to ' + data.note.topic + '.';
-  } catch (err) {
-    if (err.status === 401) { show('loginView'); return; }
-    msg.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-  }
+$('saveBtn').addEventListener('click',async()=>{
+  const m=$('saveMsg'),b=$('saveBtn'),text=$('noteText').value,topic=$('topicSelect').value;
+  m.className='msg';m.textContent='';
+  if(!topic){m.textContent='Choose a topic first.';return}
+  if(!text.trim()){m.textContent='Write something before saving.';return}
+  b.disabled=true;
+  try{
+    const d=await api('/api/notes',{method:'POST',body:JSON.stringify({topic,content:text})});
+    notes.unshift(d.note);$('noteText').value='';render();
+    m.className='msg ok';m.textContent='Saved to '+topic+'.';
+  }catch(err){if(err.status===401){show('login');return}m.textContent=err.message}
+  finally{b.disabled=false}
 });
 
 init();
